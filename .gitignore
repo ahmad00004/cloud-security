@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+traces/
+api_traces/
+api_state.json
+learned_state.json
+.DS_Store
+trustchain_backup_*.zip
