@@ -7,7 +7,7 @@ The demo is loan approval, because it has clear evidence, hard policy rules, and
 
 > **Status:** working prototype. Every number below comes from a synthetic data simulator, not real loans. Read the [Limitations](#limitations) before drawing conclusions.
 
-This started as my Smart India Hackathon project. I wanted to understand how a system could check its own decisions against real outcomes and learn from its mistakes, instead of just producing a score. Loan approval was my test case, but the engine isn't tied to it. [What you learned, e.g. "The biggest lesson was that better accuracy can just mean the system learned when not to decide."]
+This started as my Smart India Hackathon project. I wanted to understand how a system could check its own decisions against real outcomes and learn from its mistakes, instead of just producing a score. Loan approval was my test case, but the engine isn't tied to it. "The biggest lesson was that better accuracy can just mean the system learned when not to decide."
 
 ## What it does
 
@@ -235,3 +235,25 @@ A few things to know:
 ## License
 
 MIT, see [LICENSE](LICENSE). Copyright (c) 2026 GULAM Ahmad.
+
+## API life cycle
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant API as TrustChain API
+    participant E as Engine
+    participant S as Trace store
+    C->>API: POST /decide with evidence
+    API->>E: decide
+    E-->>API: decision and audit trace
+    API->>S: save trace
+    API-->>C: trace
+    Note over C,S: later, when reality is known
+    C->>API: POST /outcome REPAID or DEFAULTED
+    API->>S: attach outcome, score the prediction
+    API->>E: attribute the error if wrong
+    C->>API: POST /learn
+    API->>S: read outcome-labelled traces
+    API->>E: retrain, swap engine, version plus 1
+```
