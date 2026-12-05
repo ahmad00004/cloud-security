@@ -232,10 +232,6 @@ A few things to know:
 - Support non-numeric rules, and learned thresholds that a human approves.
 - Let the dashboard read the API's trace store directly.
 
-## License
-
-MIT, see [LICENSE](LICENSE). Copyright (c) 2026 GULAM Ahmad.
-
 ## API life cycle
 
 ```mermaid
@@ -257,3 +253,6 @@ sequenceDiagram
     API->>S: read outcome-labelled traces
     API->>E: retrain, swap engine, version plus 1
 ```
+## License
+
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 GULAM Ahmad.
